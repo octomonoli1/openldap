@@ -1,0 +1,58 @@
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: openldap
+    hostname: ldap.alcores.es
+    ports:
+      - "389:389"
+      - "636:636" 
+    environment:
+      LDAP_ORGANISATION: "IES Alcores"
+      LDAP_DOMAIN: "alcores.es"
+      LDAP_ADMIN_PASSWORD: "admin123"
+      LDAP_CONFIG_PASSWORD: "config123"
+    volumes:
+      - ldap_data:/var/lib/ldap
+      - ldap_config:/etc/ldap/slapd.d
+    restart: unless-stopped
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: phpldapadmin
+    environment:
+      PHPLDAPADMIN_LDAP_HOSTS: openldap
+      PHPLDAPADMIN_HTTPS: "false"
+    ports:
+      - "8081:80"
+    depends_on:
+      - openldap
+  moodle:
+  image: bitnami/moodle:4
+  container_name: moodle
+  ports:
+    - "8082:8080"
+  environment:
+    MOODLE_USERNAME: admin
+    MOODLE_PASSWORD: admin123
+    MOODLE_DATABASE_HOST: mariadb
+    MOODLE_DATABASE_PORT_NUMBER: 3306
+    MOODLE_DATABASE_USER: bn_moodle
+    MOODLE_DATABASE_NAME: bitnami_moodle
+    MOODLE_DATABASE_PASSWORD: moodlepass
+  depends_on:
+    - mariadb
+
+mariadb:
+  image: bitnami/mariadb:10.10
+  container_name: mariadb
+  environment:
+    MARIADB_ROOT_PASSWORD: rootpassword
+    MARIADB_USER: bn_moodle
+    MARIADB_PASSWORD: moodlepass
+    MARIADB_DATABASE: bitnami_moodle
+  volumes:
+    - mariadb_data:/bitnami/mariadb
+
+volumes:
+  ldap_data: ./ldap_config
+  ldap_config: ./ldap_data
+  mariadb_data: ./mariadb

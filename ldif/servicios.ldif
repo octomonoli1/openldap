@@ -1,0 +1,5 @@
+dn: cn=servicios,ou=grupos,dc=alcores,dc=es
+objectClass: posixGroup
+objectClass: top
+cn: servicios
+gidNumber: 10000

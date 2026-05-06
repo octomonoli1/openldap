@@ -1,0 +1,11 @@
+dn: ou=Profesores,dc=alcores,dc=es
+objectClass: organizationalUnit
+ou: Profesores
+
+dn: ou=Alumnos,dc=alcores,dc=es
+objectClass: organizationalUnit
+ou: Alumnos
+
+dn: ou=Grupos,dc=alcores,dc=es
+objectClass: organizationalUnit
+ou: Grupos

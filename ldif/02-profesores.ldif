@@ -1,0 +1,29 @@
+dn: uid=profe1,ou=Profesores,dc=alcores,dc=es
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Ana Lopez
+sn: Lopez
+givenName: Ana
+uid: profe1
+mail: ana.lopez@alcores.es
+uidNumber: 2001
+gidNumber: 5000
+homeDirectory: /home/profe1
+loginShell: /bin/bash
+userPassword: profe123
+
+dn: uid=profe2,ou=Profesores,dc=alcores,dc=es
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Carlos Ruiz
+sn: Ruiz
+givenName: Carlos
+uid: profe2
+mail: carlos.ruiz@alcores.es
+uidNumber: 2002
+gidNumber: 5000
+homeDirectory: /home/profe2
+loginShell: /bin/bash
+userPassword: profe123

@@ -1,0 +1,44 @@
+dn: uid=alumno1,ou=Alumnos,dc=alcores,dc=es
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Juan Perez
+sn: Perez
+givenName: Juan
+uid: alumno1
+mail: juan.perez@alcores.es
+uidNumber: 3001
+gidNumber: 6000
+homeDirectory: /home/alumno1
+loginShell: /bin/bash
+userPassword: alumno123
+
+dn: uid=alumno2,ou=Alumnos,dc=alcores,dc=es
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Maria Gomez
+sn: Gomez
+givenName: Maria
+uid: alumno2
+mail: maria.gomez@alcores.es
+uidNumber: 3002
+gidNumber: 6000
+homeDirectory: /home/alumno2
+loginShell: /bin/bash
+userPassword: alumno123
+
+dn: uid=alumno3,ou=Alumnos,dc=alcores,dc=es
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Luis Torres
+sn: Torres
+givenName: Luis
+uid: alumno3
+mail: luis.torres@alcores.es
+uidNumber: 3003
+gidNumber: 6000
+homeDirectory: /home/alumno3
+loginShell: /bin/bash
+userPassword: alumno123

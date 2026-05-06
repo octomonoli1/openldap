@@ -1,0 +1,14 @@
+dn: cn=profesores,ou=Grupos,dc=alcores,dc=es
+objectClass: posixGroup
+cn: profesores
+gidNumber: 5000
+memberUid: profe1
+memberUid: profe2
+
+dn: cn=alumnos,ou=Grupos,dc=alcores,dc=es
+objectClass: posixGroup
+cn: alumnos
+gidNumber: 6000
+memberUid: alumno1
+memberUid: alumno2
+memberUid: alumno3
